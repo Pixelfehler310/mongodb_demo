@@ -35,16 +35,23 @@ select {
   font: inherit;
 }
 
-button {
+button,
+.buttonLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 36px;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
+  padding: 0 12px;
   color: var(--text);
   background: var(--surface);
   cursor: pointer;
+  text-decoration: none;
 }
 
-button:hover {
+button:hover,
+.buttonLink:hover {
   border-color: var(--accent);
   color: var(--accent-strong);
 }
@@ -94,10 +101,6 @@ button.primary {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
-}
-
-.topActions button {
-  padding: 0 12px;
 }
 
 .filterBand {
@@ -355,12 +358,108 @@ tbody tr.selected {
   color: var(--danger);
 }
 
+.sensorPageGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(440px, 1.05fr) minmax(420px, 0.95fr);
+  gap: 12px;
+  padding: 12px 18px 18px;
+  min-height: 0;
+}
+
+.sensorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+  padding: 12px;
+  overflow: auto;
+}
+
+.sensorCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fbfcfe;
+}
+
+.sensorCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sensorCard h3 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.sensorCard p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 12px;
+}
+
+.sensorMeta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 10px;
+  margin: 0;
+}
+
+.sensorMeta dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sensorMeta dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sensorTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sensorTags span {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 7px;
+  color: var(--muted);
+  background: var(--surface);
+  font-size: 12px;
+}
+
+.triggerForm {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.triggerCodeGrid {
+  border-top: 1px solid var(--border);
+}
+
 @media (max-width: 1320px) {
   .filterBand {
     grid-template-columns: repeat(4, minmax(130px, 1fr));
   }
 
-  .mainGrid {
+  .mainGrid,
+  .sensorPageGrid {
     grid-template-columns: minmax(390px, 1fr) minmax(390px, 1fr);
   }
 
@@ -386,6 +485,7 @@ tbody tr.selected {
 
   .filterBand,
   .mainGrid,
+  .sensorPageGrid,
   .codeGrid {
     grid-template-columns: 1fr;
   }
@@ -395,8 +495,13 @@ tbody tr.selected {
     grid-column: auto;
   }
 
-  .mainGrid {
+  .mainGrid,
+  .sensorPageGrid {
     padding: 10px;
+  }
+
+  .triggerForm {
+    grid-template-columns: 1fr;
   }
 
   .chartRow {

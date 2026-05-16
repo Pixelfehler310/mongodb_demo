@@ -1,10 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MongoDB Sensor Events Demo</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
     <div class="appShell">
@@ -14,6 +14,7 @@
           <p id="statusLine">Connecting to demo data...</p>
         </div>
         <div class="topActions">
+          <a class="buttonLink" href="/sensors">Manual sensors</a>
           <button id="insertSampleButton" type="button">Insert sample</button>
           <button id="resetButton" type="button">Reset filters</button>
         </div>
@@ -38,23 +39,23 @@
         </label>
         <label>
           From
-          <input id="fromFilter" type="datetime-local" />
+          <input id="fromFilter" type="datetime-local">
         </label>
         <label>
           To
-          <input id="toFilter" type="datetime-local" />
+          <input id="toFilter" type="datetime-local">
         </label>
         <label>
           Min value
-          <input id="minValueFilter" type="number" step="0.1" inputmode="decimal" />
+          <input id="minValueFilter" type="number" step="0.1" inputmode="decimal">
         </label>
         <label>
           Max value
-          <input id="maxValueFilter" type="number" step="0.1" inputmode="decimal" />
+          <input id="maxValueFilter" type="number" step="0.1" inputmode="decimal">
         </label>
         <label class="wideFilter">
           Search
-          <input id="searchFilter" type="search" placeholder="sensor, type, tag, site, vendor" />
+          <input id="searchFilter" type="search" placeholder="sensor, type, tag, site, vendor">
         </label>
         <label>
           Limit

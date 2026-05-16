@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manual Sensors | MongoDB Sensor Events Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="appShell">
+      <header class="topBar">
+        <div>
+          <h1>Manual Sensor Triggers</h1>
+          <p id="sensorStatusLine">Loading sensor profiles...</p>
+        </div>
+        <div class="topActions">
+          <a class="buttonLink" href="/">Event browser</a>
+        </div>
+      </header>
+
+      <main class="sensorPageGrid">
+        <section class="panel sensorListPanel" aria-labelledby="sensorListHeading">
+          <div class="panelHeader">
+            <div>
+              <h2 id="sensorListHeading">Sensors</h2>
+              <p>Trigger one profile to insert a fresh MongoDB document.</p>
+            </div>
+          </div>
+          <div id="sensorCards" class="sensorGrid"></div>
+        </section>
+
+        <section class="panel triggerPanel" aria-labelledby="triggerHeading">
+          <div class="panelHeader">
+            <div>
+              <h2 id="triggerHeading">Last Trigger</h2>
+              <p id="triggerSummary">No sensor has been triggered yet.</p>
+            </div>
+          </div>
+          <pre id="triggerDocument" class="jsonBlock">{}</pre>
+          <div class="codeGrid triggerCodeGrid">
+            <div>
+              <div class="codeLabel">MongoDB insert</div>
+              <pre id="triggerQuery" class="codeBlock"></pre>
+            </div>
+            <div>
+              <div class="codeLabel">PyMongo code</div>
+              <pre id="triggerCode" class="codeBlock"></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/sensors.js"></script>
+  </body>
+</html>
