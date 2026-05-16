@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MongoDB Sensor Events Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="appShell">
+      <header class="topBar">
+        <div>
+          <h1>MongoDB Sensor Events Demo</h1>
+          <p id="statusLine">Connecting to demo data...</p>
+        </div>
+        <div class="topActions">
+          <button id="insertSampleButton" type="button">Insert sample</button>
+          <button id="resetButton" type="button">Reset filters</button>
+        </div>
+      </header>
+
+      <section class="filterBand" aria-label="Filters">
+        <label>
+          Sensor
+          <select id="sensorIdFilter"></select>
+        </label>
+        <label>
+          Type
+          <select id="typeFilter"></select>
+        </label>
+        <label>
+          Site
+          <select id="siteFilter"></select>
+        </label>
+        <label>
+          Tag
+          <select id="tagFilter"></select>
+        </label>
+        <label>
+          From
+          <input id="fromFilter" type="datetime-local" />
+        </label>
+        <label>
+          To
+          <input id="toFilter" type="datetime-local" />
+        </label>
+        <label>
+          Min value
+          <input id="minValueFilter" type="number" step="0.1" inputmode="decimal" />
+        </label>
+        <label>
+          Max value
+          <input id="maxValueFilter" type="number" step="0.1" inputmode="decimal" />
+        </label>
+        <label class="wideFilter">
+          Search
+          <input id="searchFilter" type="search" placeholder="sensor, type, tag, site, vendor" />
+        </label>
+        <label>
+          Limit
+          <select id="limitFilter">
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+      </section>
+
+      <main class="mainGrid">
+        <section class="panel resultsPanel" aria-labelledby="resultsHeading">
+          <div class="panelHeader">
+            <div>
+              <h2 id="resultsHeading">Events</h2>
+              <p id="resultSummary">No documents loaded yet.</p>
+            </div>
+          </div>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Sensor</th>
+                  <th>Type</th>
+                  <th>Value</th>
+                  <th>Time</th>
+                  <th>Site</th>
+                </tr>
+              </thead>
+              <tbody id="eventRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel detailPanel" aria-labelledby="detailHeading">
+          <div class="panelHeader">
+            <div>
+              <h2 id="detailHeading">Document</h2>
+              <p id="detailSummary">Select an event to inspect its full document.</p>
+            </div>
+          </div>
+          <pre id="documentJson" class="jsonBlock">{}</pre>
+        </section>
+
+        <section class="panel teachingPanel" aria-labelledby="queryHeading">
+          <div class="panelHeader compactHeader">
+            <div>
+              <h2 id="queryHeading">Query And Code</h2>
+              <p id="querySummary">The visible database operation updates with the UI.</p>
+            </div>
+          </div>
+          <div class="tabBar" role="tablist" aria-label="Query panels">
+            <button id="listTab" class="active" type="button">List query</button>
+            <button id="documentTab" type="button">Document</button>
+            <button id="aggregationTab" type="button">Aggregation</button>
+          </div>
+          <div class="codeGrid">
+            <div>
+              <div class="codeLabel" id="queryLabel">MongoDB query</div>
+              <pre id="queryText" class="codeBlock"></pre>
+            </div>
+            <div>
+              <div class="codeLabel" id="codeLabel">Application code</div>
+              <pre id="codeText" class="codeBlock"></pre>
+            </div>
+          </div>
+
+          <div class="aggregationArea">
+            <div class="aggregationControls">
+              <label>
+                Aggregation
+                <select id="aggregationKind"></select>
+              </label>
+            </div>
+            <ul id="aggregationChart" class="chart"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

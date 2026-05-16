@@ -1,0 +1,11 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: mongodb-sensor-demo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_sensor_demo_data:/data/db
+
+volumes:
+  mongodb_sensor_demo_data:
